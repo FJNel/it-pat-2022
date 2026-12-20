@@ -2,11 +2,14 @@
 
 IT PAT 2022 · Johan Nel · Grade 11 · Hoërskool Secunda
 
+[Project report (PDF)](../IT%20PAT%202022%20Documentation.pdf) · [Application guide](application-guide.md)
+
 - [Task 0. Research](#task-0-research)
 - [Task 1. Task definition and users](#task-1-task-definition-and-users)
 - [Task 2. Database design](#task-2-database-design)
 - [Task 3. Flow diagram and navigation](#task-3-flow-diagram-and-navigation)
 - [Task 4. Data structures](#task-4-data-structures)
+  - [Text files](#text-files), [arrays](#arrays) and [subroutines](#subroutines)
 - [Task 5. Components, input, processing and output](#task-5-components-input-processing-and-output)
   - [Sign up](#sign-up) and [login](#login)
   - [Enter an item](#enter-an-item) and [view an entry](#view-an-entry)
@@ -246,7 +249,9 @@ The organiser chooses Yes or No. If the file contains `No`, participants can no 
 
 ![Example from Enter.txt](media/entries-open.png)
 
-See [Navigating the program files](application-guide.md#navigating-the-program-files) for which files you can change.
+#### Documentation
+
+I put the instructions for each screen in a separate text file. The [application guide](application-guide.md) follows the same order as the Help buttons. See [Navigating the program files](application-guide.md#navigating-the-program-files) for which files you can change.
 
 ### Arrays
 
@@ -285,6 +290,18 @@ arrUser: array[1..1000] of String;
 `function Encrypt(sString: String): String;`
 
 I used [Encrypt](../Tournament_u.pas#L65-L77) at sign-up and login to avoid displaying plain text passwords in the database. It uses `Ord`, `not` and `Chr` on each character. The same function reverses the change. This is reversible obfuscation in a school project. Use a test password.
+
+For example, the character `A` has the value 65. The `not` operator flips the bits of the integer. I use `Chr` to store the result as a character. At login I apply the same function to the password entered and compare it with the value in `tblUsers`.
+
+```pascal
+function TfrmLogin.Encrypt(sString:String): String;
+var k : Integer;
+begin
+  Result := sString;
+  for k := 1 to Length(sString) do
+    Result[k] := chr(not(ord(sString[k])));
+end;
+```
 
 #### DisplayItem
 
@@ -339,6 +356,13 @@ end;
 [LoadItem](../frmManage_u.pas#L274-L323) fills in the participant, item and times on the scoring tab. This example shows what happens when there's no schedule yet.
 
 ![Scoring panel before scheduling](media/load-item.png)
+
+If I have a schedule, I calculate the finishing time by adding the number of minutes the participant asked for to the starting time.
+
+```pascal
+lblFillStart.Caption := FormatDateTime('HH:NN',dmTournamentData.tblScore['NextTime']);
+lblFillEnd.Caption := FormatDateTime('HH:NN',IncMinute(dmTournamentData.tblScore['NextTime'],dmTournamentData.tblScore['PartTime']));
+```
 
 ## Task 5. Components, input, processing and output
 
@@ -395,6 +419,36 @@ iAge := YearsBetween(dDOB, Date);
 sUsername := sName+sSurname+IntToStr(iAge);
 ```
 
+I register everyone as a viewer first. If the name matches a line in `Teachers.txt`, I give that person the choice to become an organiser.
+
+```pascal
+dmTournamentData.tblUsers.Insert;
+dmTournamentData.tblUsers['Username'] := sUsername;
+dmTournamentData.tblUsers['Password'] := Encrypt(sPassword);
+dmTournamentData.tblUsers['First_Name'] := sName;
+dmTournamentData.tblUsers['Last_Name'] := sSurname;
+dmTournamentData.tblUsers['Birth_Date'] := dDOB;
+dmTournamentData.tblUsers['User_Type'] := 'V';
+dmTournamentData.tblUsers.Post;
+```
+
+The eye changes the picture and the character used to hide the password. It doesn’t change the password in the edit box.
+
+```pascal
+if bRegisterShow = False then
+begin
+  imgRegisterEye.Picture.LoadFromFile('imgShow.jpg');
+  lbedtRegPW.PasswordChar := #0;
+  bRegisterShow := True;
+end
+else
+begin
+  imgRegisterEye.Picture.LoadFromFile('imgHide.jpg');
+  lbedtRegPW.PasswordChar := '*';
+  bRegisterShow := False;
+end;
+```
+
 #### Output
 
 | Data | Format | Destination |
@@ -442,6 +496,24 @@ var
 | Record the login | Clear the edits and write the username to Current.txt. Report an error if the file is missing. | [Lines 236–250](../Tournament_u.pas#L236-L250) |
 | Choose a form | Open frmManage for M and frmView for V. The final program makes this choice automatically. | [Lines 251–260](../Tournament_u.pas#L251-L260) |
 | Toggle the eye | Switch between the visible and masked password. | [Lines 146–162](../Tournament_u.pas#L146-L162) |
+
+I write the username to `Current.txt` before opening either form. That way the participant form can read it as soon as it opens.
+
+```pascal
+AssignFile(fCurrent,'Current.txt');
+rewrite(fCurrent);
+writeln(fCurrent,sUsername);
+closefile(fCurrent);
+if dmTournamentData.tblUsers['User_Type'] = 'M' then
+begin
+    frmLogin.Hide;
+    frmManage.Show;
+end
+  else begin
+    frmLogin.Hide;
+    frmView.Show;
+  end;
+```
 
 #### Output
 
@@ -505,6 +577,37 @@ dmTournamentData.tblScore['Score'] := 0;
 dmTournamentData.tblScore.Post;
 ```
 
+For example, if the last entry in `Reading.txt` was `08`, I read that as an integer, add one and put the zero back in front of the 9.
+
+```pascal
+reset(FScore);
+readln(FScore,sLine);
+sCode := sLine;
+iNum := StrToInt(sCode);
+inc(iNum);
+sCode := IntToStr(iNum);
+if Length(sCode)=1 then
+  sCode := '0'+sCode;
+
+Rewrite(FSCore);
+WriteLn(FScore,sCode);
+
+CloseFile(FSCore);
+```
+
+I then join `REA` and `09` to get `REA09`.
+
+```pascal
+dmTournamentData.tblScore.Insert;
+dmTournamentData.tblScore['ItemCode'] := Uppercase(Copy(sItem,1,3))+sCode;
+dmTournamentData.tblScore['Username'] := sUsername;
+dmTournamentData.tblScore['ItemName'] := sItemName;
+dmTournamentData.tblScore['PartTime'] := iApproxT;
+dmTournamentData.tblScore['LastRoundPart'] := 0;
+dmTournamentData.tblScore['Score'] := 0;
+dmTournamentData.tblScore.Post;
+```
+
 #### Output
 
 | Data | Format | Destination |
@@ -550,6 +653,15 @@ var
 | Work out the balance | Multiply the last round by R250, then subtract payments. | [Lines 69–102](../frmView_u.pas#L69-L102) |
 | Fill the labels | Handle a first entry, a scheduled performance and an eliminated participant separately. | [Lines 74–100](../frmView_u.pas#L74-L100) |
 | Check whether entries are open | Read Enter.txt and adjust the entry panel when the form opens. | [Lines 103–220](../frmView_u.pas#L103-L220) |
+
+For example, a participant who took part in two rounds and paid R300 owes R200. I display the balance as currency.
+
+```pascal
+rOwed := dmTournamentData.tblScore['LastRoundPart']*250 - dmTournamentData.tblUsers['Paid'];
+lblFillOwed.Caption := FloatToStrF(rOwed,ffCurrency,10,2);
+redComments.Lines.Clear;
+redComments.Lines.Add(dmTournamentData.tblScore['Comments']);
+```
 
 #### Output
 
@@ -627,6 +739,40 @@ var
 | Look up the participant | Match the username in tblUsers. Save the scheduled date, time and round. Advance the clock by the duration. | [Lines 476–509](../frmManage_u.pas#L476-L509) |
 | Save the schedule | Write the lines to the category and round file and offer to print. | [Lines 510–525](../frmManage_u.pas#L510-L525) |
 | Close entries | Write No to Enter.txt and update the buttons. The Yes button reopens entries. | [Lines 699–713](../frmManage_u.pas#L699-L713) |
+
+I check the time before allocating the next slot. For instance, I only add tea once, even if the next item also starts between 11:00 and 11:59.
+
+```pascal
+if (bTeaAdded = False) AND(HourOF(tNowTime) = 11) AND (cbxTea.Checked) then
+  begin
+    bTeaAdded := True;
+    redCreated.Lines.Add(FormatDateTime('HH:NN',tNowTime)+#9'---------- Tea ----------'+#9+'20 min');
+    tNowTime := IncMinute(tNowTime,20);
+  end;
+```
+
+I save the time and round before adding the duration of the item to the running time.
+
+```pascal
+tblScore.Edit;
+tblScore['NextTime'] := tNowTime;
+tblScore['TimeRound'] := iRound;
+tblScore.Post;
+
+tNowTime := IncMinute(tNowTime,tblScore['PartTime']);
+```
+
+When the organiser closes entries I write `No` to the file and leave only the Yes button enabled.
+
+```pascal
+AssignFile(FEnter,'Enter.txt');
+rewrite(FEnter);
+writeln(FEnter,'No');
+  lblYesNo.Caption := 'No';
+  pnlbtnYes.Enabled := True;
+  pnlbtnNo.Enabled := False;
+  closefile(FEnter);
+```
 
 #### Output
 
@@ -706,6 +852,36 @@ tblScore['Comments'] := sComments;
 tblScore.Post;
 ```
 
+I add the payment to the participant’s account. I then update the score for the item and keep a history in the participant’s file.
+
+```pascal
+tblUsers.Edit;
+tblUsers['Paid'] := tblUsers['Paid']+rPaid;
+tblUsers.Post;
+
+sUsername := tblScore['Username'];
+tblScore.Edit;
+tblScore['LastRoundPart'] := iRound;
+tblScore['Score'] := iScore;
+tblScore['Comments'] := sComments;
+tblScore.Post;
+
+AssignFile(FScore,'Scores\'+sItemCode+' '+sUsername+'.txt');
+if fileexists('Scores\'+sItemCode+' '+sUsername+'.txt') then
+  Append(FScore)
+else
+begin
+  rewrite(FScore);
+end;
+writeln(FScore,'Round '+IntToStr(iRound));
+writeln(FScore,'Score: '+IntToStr(iScore));
+writeln(FScore,'Comments: '+sComments);
+writeln(FScore,'----------');
+writeln(FScore,'');
+
+closefile(fscore);
+```
+
 #### Output
 
 | Data | Format | Destination |
@@ -761,6 +937,21 @@ var
 dmTournamentData.tblScore.Sort := 'Score DESC, ItemCode ASC';
 dmTournamentData.tblScore.First;
 ```
+
+I sort the scores from highest to lowest. If two participants have the same score, the smaller item code comes first.
+
+```pascal
+dmTournamentData.tblScore.Sort := 'Score DESC, ItemCode ASC';
+dmTournamentData.tblScore.First;
+```
+
+I only include rows where the round and category match and `Participating` is true. For example, [Reading, round 3](../Results/Reading3.txt) has the following results.
+
+| Position | Item code | Participant | Score | Item name |
+| --- | --- | --- | --- | --- |
+| 1 | REA11 | Lori Watson | 92% | The Hobbit |
+| 2 | REA08 | Barbara Fod | 87% | The Fault in our Stars |
+| 3 | REA05 | Cecil Mattos | 86% | A Wrinkle in Time |
 
 #### Output
 
@@ -841,6 +1032,22 @@ for k := 1 to iSize - 1 do
     end;
 ```
 
+Once I have the top scores, I use the username at each position to find the corresponding record.
+
+```pascal
+if tblScore.Locate('Username',arrUser[k],[]) then
+begin
+  tblScore.Edit;
+  tblScore['Participating'] := True;
+  tblScore.Post;
+  sThrough := tblScore['Username'] + ', '+sThrough;
+end;
+```
+
+If only one participant goes through, I leave `Participating` false and add the winner message to their comments. That way the next schedule won’t include them.
+
+The counter reset in [pnlbtnDeleteClick](../frmManage_u.pas#L368-L377) runs after the confirmation block, even if the organiser clicks **No**. Cancelling keeps the entries but can cause the program to reuse an existing item code.
+
 #### Output
 
 | Data | Format | Destination |
@@ -862,7 +1069,7 @@ See [Database design](#task-2-database-design) for the Access fields, examples a
 
 - Mr Long's [Delphi playlist](https://www.youtube.com/playlist?list=PLxAS51iVMjv8Xl1FfV9GQ2dwhqttUrAT6) helped me with my PAT.
 - I used [Delphi Basics](https://www.delphibasics.co.uk/) to learn how to use `MessageDlg`.
-- I based the `Encrypt` function on an Embarcadero article on password encryption. The original article is no longer online.
+- I based the `Encrypt` function on Embarcadero’s article 28325 on password encryption. The original article is no longer online.
 
 ### Delphi plugins and external tools
 
@@ -870,8 +1077,12 @@ I didn't use any third-party Delphi plugins or external Delphi tools.
 
 ### Declaration of authenticity
 
-In the declaration dated 16 October 2022, I confirmed that this was my own work, that I had acknowledged other people's contributions and that the work hadn't been submitted for assessment before.
+**Johan Nel · Grade 11 · 16 October 2022**
+
+I hereby declare that the contents of this assessment task are my own original work (except where there is clear acknowledgement and appropriate reference to the work of others) and have not been plagiarised, copied from someone else or previously submitted for assessment by anyone.
 
 ### Program documentation
 
-[Application guide](application-guide.md) · [Video demonstration](https://youtu.be/EJMGtWttWfw)
+I recommend reading the [application guide](application-guide.md) before using the program. The **Help** buttons also show the instructions for each screen.
+
+[Application guide (PDF)](../IT%20PAT%202022%20Application%20Documentation.pdf) · [Video demonstration](https://youtu.be/EJMGtWttWfw)

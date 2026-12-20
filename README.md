@@ -14,7 +14,9 @@
 
 For my Grade 11 IT PAT, I wrote the Tournament Planner to help teachers organise a school eisteddfod. Participants enter their own items, so the teacher can draw up a programme without having to capture everyone's details first.
 
-[User guide](docs/application-guide.md) · [Application guide (PDF)](IT%20PAT%202022%20Application%20Documentation.pdf) · [Project documentation](docs/documentation.md) · [Project report (PDF)](IT%20PAT%202022%20Documentation.pdf) · [Video demonstration](https://youtu.be/EJMGtWttWfw)
+[Application guide](docs/application-guide.md) · [Reading tournament](docs/reading-tournament.md) · [Project report](docs/documentation.md) · [All documentation](docs/README.md)
+
+[Application guide (PDF)](IT%20PAT%202022%20Application%20Documentation.pdf) · [Project report (PDF)](IT%20PAT%202022%20Documentation.pdf) · [Video demonstration](https://youtu.be/EJMGtWttWfw)
 
 ---
 
