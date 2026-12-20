@@ -22,9 +22,18 @@ For my Grade 11 IT PAT, I wrote the Tournament Planner to help teachers organise
 
 1. Open [Tournament_p.dproj](Tournament_p.dproj) in Delphi 2010 on Windows. Keep `imgHide.jpg` and `imgShow.jpg` in the working directory for the password controls.
 2. Build and run the project from the project folder. Keep `TournamentDB.mdb`, the text files and the subfolders together. The program uses relative paths to find them.
-3. Select **Sign Up** and make a note of the username the program generates. The program checks the details in `Teachers.txt` to identify organisers.
+3. Click **Login** after entering one of the usernames below and the sample password `Reading22!`.
 
-The database starts empty. To test the organiser screen, sign up with the first name `Demo` and surname `Teacher`. Use fictional details and a test password. Entries start closed. To try a new entry, select **Yes** under **Can still enter?** on the organiser's schedule screen. This changes `Enter.txt` from `No` to `Yes`.
+### Trying the sample tournament
+
+I’ve left the Reading category at the end of round 3, just before the organiser chooses the winner. Of the 16 participants who entered, three are still in the running.
+
+| Username | What to try |
+| --- | --- |
+| `LoriWatson17` | View Lori’s entry for *The Hobbit*. She scored 92% in round 3. Compare the judge’s comments with her [earlier scores](Scores/REA11%20LoriWatson17.txt). |
+| `DemoTeacher30` | Select **Reading** and round **3** on the results screen. Click **Retrieve results** to see all three finalists. |
+
+To try a new entry, log in as the organiser and select **Yes** under **Can still enter?** on the schedule screen. Then sign up with fictional details and enter a different category, such as Poetry. Work on a copy of the project folder if you want to keep the original scores and schedules.
 
 ---
 
@@ -34,7 +43,7 @@ The database starts empty. To test the organiser screen, sign up with the first 
 
 Choose one item, for example poetry or public speaking, then enter the title and approximate duration of your performance. When you log in again, you can see your latest score, the adjudicator's comments, the amount you owe and whether you're through to the next round.
 
-John Smith scored 65% in the first round. He didn't go through to the next round and still owes R250.
+In this example from the Ensembles category, John Smith scored 65% in the first round. He didn't go through to the next round and still owes R250.
 
 ![John Smith’s score, amount owed and comments from the judge](docs/media/entry.png)
 

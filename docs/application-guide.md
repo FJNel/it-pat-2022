@@ -12,6 +12,10 @@ I wrote this program to help the teachers at school plan the eisteddfod. Instead
 
 ## Signing up and logging in
 
+You can skip sign-up to try the [sample tournament](../README.md#trying-the-sample-tournament). Log in as `LoriWatson17` to view an entry or `DemoTeacher30` to manage the tournament. Both use `Reading22!` as the password. The screenshots show Ensembles, while the database contains the Reading entries.
+
+To enter a new item, first open entries as the organiser by selecting **Yes** on the schedule screen. Then create a participant account.
+
 1. On the Login screen, click the blue text below the Login button.
 2. Enter your name and surname (2 to 20 characters each) and a password (5 to 30 characters). Don't use spaces. Click the eye to show or hide the password.
 3. Type your date of birth in the format `YYYY/MM/DD` or click the calendar to select it.
@@ -104,7 +108,7 @@ After announcing the winner at school, I'd give everyone a week to check their i
 
 ## Navigating the program files
 
-These are examples of filenames the program creates. The public copy starts without participants, results, schedules or scores.
+The Reading files cover the first three rounds. You can compare the [round 3 schedule](../Schedules/Reading3.txt) with the [results](../Results/Reading3.txt) to see how each participant did.
 
 | File or example | What it's for |
 | --- | --- |
@@ -114,7 +118,7 @@ These are examples of filenames the program creates. The public copy starts with
 | `Enter.txt` | Whether entries are open. Use the program to change this setting. |
 | `Items\Reading.txt` | The latest item code for this category. The program resets it when you delete the category's entries. Editing it by hand can cause errors. |
 | `Schedules\Reading3.txt` | A copy of the schedule for round 3 of Reading. |
-| `Scores\ENS01 JohanNel0.txt` | Previous scores and comments for one participant. The filename is `<item code> <username>.txt`, with a space between the two. The program keeps these files after the eisteddfod. |
+| `Scores\REA11 LoriWatson17.txt` | Previous scores and comments for one participant. The filename is `<item code> <username>.txt`, with a space between the two. The program keeps these files after the eisteddfod. |
 | `Results\Reading3.txt` | The results for round 3 of Reading. |
 | `Help\SignUp.txt` | The instructions the program displays when you click Help on the sign-up screen. Each screen has its own file. |
 | `TournamentDB.mdb` | The Access database. Use the program to update it. Opening it separately or changing it by hand can cause errors. |

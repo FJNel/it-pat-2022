@@ -194,7 +194,7 @@ I've grouped the variables and components with the input, processing and output 
 
 I store one name and surname per line, with a space between them. When a name matches at sign-up, I ask the teacher whether they want to manage or view the tournament.
 
-These are the names I used when testing. In this copy, sign up as `Demo Teacher` to try the organiser screen.
+These are the names I used when testing. In this copy, `Demo Teacher` already has an [organiser account](../README.md#trying-the-sample-tournament).
 
 ![Example from Teachers.txt](media/teachers.png)
 
