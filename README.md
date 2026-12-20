@@ -20,8 +20,10 @@ For my Grade 11 IT PAT, I wrote the Tournament Planner to help teachers organise
 
 ## Running the Program
 
-1. Open [Tournament_p.dproj](Tournament_p.dproj) in Delphi 2010 on Windows. Keep `imgHide.jpg` and `imgShow.jpg` in the working directory for the password controls.
-2. Build and run the project from the project folder. Keep `TournamentDB.mdb`, the text files and the subfolders together. The program uses relative paths to find them.
+[Download Tournament Planner for Windows (ZIP)](https://github.com/FJNel/it-pat-2022/releases/download/v1.0.0/Tournament-Planner-Windows.zip)
+
+1. Extract the whole ZIP to a folder you can write to. You don't need Delphi.
+2. Open `Tournament_p.exe` from that folder. Keep `TournamentDB.mdb` and the other files alongside it.
 3. Click **Login** after entering one of the usernames below and the sample password `Reading22!`.
 
 ### Trying the sample tournament
@@ -56,6 +58,13 @@ Choose the item, date and starting time for the round. The planner uses the dura
 After each performance, record the score, comments and payment. Retrieve the round's results before choosing how many participants go through to the next round.
 
 ![Results for round 2 of Ensembles, sorted from 89% to 66%](docs/media/results.png)
+
+---
+
+## Building from Source
+
+1. Open [Tournament_p.dproj](Tournament_p.dproj) in Delphi 2010 on Windows. Keep `imgHide.jpg` and `imgShow.jpg` in the working directory for the password controls.
+2. Build and run the project from the project folder. Keep `TournamentDB.mdb`, the text files and the subfolders together. The program uses relative paths to find them.
 
 ---
 
