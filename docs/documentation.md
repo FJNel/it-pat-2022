@@ -94,6 +94,10 @@ I mention administrators in the help files and the application guide. There's no
 
 The primary key is `Username`. I use `M` for a tournament manager and `V` for a viewer. The sign-up form creates a viewer first. A teacher can then choose to become a manager.
 
+These are the test accounts I used in Access. The dates of birth are made up.
+
+![Three sample accounts with usernames, dates of birth and amounts paid](media/users-sample.png)
+
 ### tblScore
 
 ![Field names and descriptions for a tournament entry](media/score-design.png)
@@ -111,7 +115,7 @@ The primary key is `Username`. I use `M` for a tournament manager and `V` for a 
 | `LastRoundPart` | Number / Integer | Size: Byte | No |
 | `Comments` | Long Text / String | No size | No |
 
-![Score table column headings](media/score-sample.png)
+![Four entries with scores, times and comments](media/score-sample.png)
 
 ### Relationship
 
@@ -190,6 +194,8 @@ I've grouped the variables and components with the input, processing and output 
 
 I store one name and surname per line, with a space between them. When a name matches at sign-up, I ask the teacher whether they want to manage or view the tournament.
 
+These are the names I used when testing. In this copy, sign up as `Demo Teacher` to try the organiser screen.
+
 ![Example from Teachers.txt](media/teachers.png)
 
 #### `Items.txt`
@@ -265,7 +271,7 @@ I use two parallel arrays. I read the scores and usernames of the participants s
 | Position | 1 | 2 | 3 | 4 | … n |
 | --- | --- | --- | --- | --- | --- |
 | arrScore | 89 | 74 | 66 | 56 | … |
-| arrUser | UserA | UserB | UserC | UserD | … |
+| arrUser | JohanNel0 | JohnSmith0 | PietCoetzee0 | JanGrobler0 | … |
 
 ```pascal
 arrScore: array[1..1000] of Integer;
@@ -284,7 +290,7 @@ I used [Encrypt](../Tournament_u.pas#L65-L77) at sign-up and login to avoid disp
 
 `procedure DisplayItem(sUsername: String);`
 
-[DisplayItem](../frmView_u.pas#L69-L102) reads the entry in `tblScore` and fills in the labels on `tbsView`. This is what the participant sees before receiving a score.
+[DisplayItem](../frmView_u.pas#L69-L102) reads the entry in `tblScore` and fills in the labels on `tbsView`. For example, `DisplayItem('JohanNel0');` shows the entry for Stand up comedy before the first round.
 
 ![Entry details panel](media/display-item.png)
 

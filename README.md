@@ -34,7 +34,9 @@ The database starts empty. To test the organiser screen, sign up with the first 
 
 Choose one item, for example poetry or public speaking, then enter the title and approximate duration of your performance. When you log in again, you can see your latest score, the adjudicator's comments, the amount you owe and whether you're through to the next round.
 
-![Participant entry screen](docs/media/entry.png)
+John Smith scored 65% in the first round. He didn't go through to the next round and still owes R250.
+
+![John Smith’s score, amount owed and comments from the judge](docs/media/entry.png)
 
 ### Organiser
 
@@ -43,6 +45,8 @@ Choose the item, date and starting time for the round. The planner uses the dura
 ![Schedule setup for Ensembles](docs/media/schedule.png)
 
 After each performance, record the score, comments and payment. Retrieve the round's results before choosing how many participants go through to the next round.
+
+![Results for round 2 of Ensembles, sorted from 89% to 66%](docs/media/results.png)
 
 ---
 

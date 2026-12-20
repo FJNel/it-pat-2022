@@ -37,7 +37,9 @@ You can enter only one item. To enter a different one, ask an administrator to r
 
 ## Viewing your item
 
-![Participant entry screen](media/entry.png)
+John Smith scored 65% in the first round. He didn't go through to the next round and still owes R250.
+
+![John Smith’s score, amount owed and comments from the judge](media/entry.png)
 
 If you go back to the entry screen, you'll see your item code. Open **View item** for the rest of your information.
 
@@ -112,7 +114,7 @@ These are examples of filenames the program creates. The public copy starts with
 | `Enter.txt` | Whether entries are open. Use the program to change this setting. |
 | `Items\Reading.txt` | The latest item code for this category. The program resets it when you delete the category's entries. Editing it by hand can cause errors. |
 | `Schedules\Reading3.txt` | A copy of the schedule for round 3 of Reading. |
-| `Scores\REA01 ExampleUser.txt` | Previous scores and comments for one participant. The filename is `<item code> <username>.txt`, with a space between the two. The program keeps these files after the eisteddfod. |
+| `Scores\ENS01 JohanNel0.txt` | Previous scores and comments for one participant. The filename is `<item code> <username>.txt`, with a space between the two. The program keeps these files after the eisteddfod. |
 | `Results\Reading3.txt` | The results for round 3 of Reading. |
 | `Help\SignUp.txt` | The instructions the program displays when you click Help on the sign-up screen. Each screen has its own file. |
 | `TournamentDB.mdb` | The Access database. Use the program to update it. Opening it separately or changing it by hand can cause errors. |
